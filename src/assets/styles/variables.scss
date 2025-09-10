@@ -1,0 +1,157 @@
+@charset "UTF-8";
+@use 'sass:color';
+
+@function lighten($color, $amount) {
+  @return color.adjust($color, $lightness: $amount);
+}
+@function darken($color, $amount) {
+  @return color.adjust($color, $lightness: -$amount);
+}
+
+@mixin prefix($property, $value) {
+  #{$property}: $value;
+  -webkit-#{$property}: $value;
+  -moz-#{$property}: $value;
+  -ms-#{$property}: $value;
+  -o-#{$property}: $value;
+}
+//colors
+
+$primary-color: #0082d9;
+$secondary-color: #ff8c00;
+$base-txt-color: #666666;
+$bold-txt-color: #3d3d3d;
+$dark-txt-color: #292929;
+
+
+$success-txt-color:#29A366;
+$fail-txt-color:#D12030;
+
+
+$fade-color: #3F52FF0D;
+
+$status-pending: #ff8d49;
+$status-success: #E7F68E;
+$status-fail: #D12030;
+
+// ---> Text
+
+%tiny-text {
+  font-size: 11px;
+  font-weight: 400;
+  color: $base-txt-color;
+}
+%base-text {
+  font-size: 13px;
+  font-weight: 400;
+  color: $base-txt-color;
+}
+%bold-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: $base-txt-color;
+}
+
+//---> btn
+
+%primary-btn {
+  padding: 6px 10px;
+  @extend %base-text;
+  border-radius: 10px;
+  text-align: center;
+  background-color: $primary-color;
+  outline: none !important;
+  cursor: pointer;
+  display: block;
+  position: relative;
+  border: none;
+  @include prefix(transition, all 0.3s);
+  &:focus {
+    box-shadow: none !important;
+  }
+  svg {
+    margin-left: 5px;
+  }
+}
+
+
+%base-btn {
+  @extend %bold-text;
+  @extend %base-border;
+  padding: 12px 5px !important;
+  width: 100%;
+  border-radius: 10px !important;
+  text-align: center;
+  outline: none !important;
+  cursor: pointer;
+  display: block;
+  position: relative;
+  border: none;
+  @include prefix(transition, all 0.3s);
+  &:hover{
+    background-color: rgb(244, 244, 244);
+  }
+  &:focus {
+    box-shadow: none !important;
+    
+  }
+  &:active{
+    background-color: rgb(230, 230, 230);
+  }
+  svg {
+    margin-left: 5px;
+  }
+}
+
+
+%danger-btn {
+  padding: 12px 5px;
+  @extend %bold-text;
+  color: white;
+  width: 100%;
+  border-radius: 10px;
+  text-align: center;
+  background-color: lighten($fail-txt-color,5%);
+  outline: none !important;
+  cursor: pointer;
+  display: block;
+  position: relative;
+  border: none;
+  @include prefix(transition, all 0.3s);
+  &:hover{
+    background-color: lighten($fail-txt-color,2%);
+  }
+  &:focus {
+    box-shadow: none !important;
+    
+  }
+  &:active{
+    background-color: $fail-txt-color;
+  }
+  svg {
+    margin-left: 5px;
+  }
+}
+
+//---> input
+
+%base-input{
+  @extend %base-text;
+  @extend %base-border;
+  padding: 9px !important;
+  border-radius: 8px !important;
+  width: 100%;
+  outline: none;
+  &:focus{
+    border-color: $primary-color !important;
+  }
+
+}
+
+//---> border
+
+%base-border {
+  border: #e6e6e6 1px solid;
+  border-radius: 16px;
+  padding: 24px;
+}

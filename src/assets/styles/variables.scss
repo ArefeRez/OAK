@@ -17,6 +17,12 @@
 }
 //colors
 
+$tiny-color: #dcc9b0;
+$base-color: #a7805a;
+$bold-color: #81634a;
+$bold-green-color: #555842;
+$tiny-green-color: #aea781;
+
 $primary-color: #0082d9;
 $secondary-color: #ff8c00;
 $base-txt-color: #666666;
@@ -138,12 +144,13 @@ $status-fail: #D12030;
 %base-input{
   @extend %base-text;
   @extend %base-border;
+  color: $base-color !important;
   padding: 9px !important;
   border-radius: 8px !important;
   width: 100%;
   outline: none;
   &:focus{
-    border-color: $primary-color !important;
+    border-color: $bold-color !important;
   }
 
 }
@@ -151,7 +158,7 @@ $status-fail: #D12030;
 //---> border
 
 %base-border {
-  border: #e6e6e6 1px solid;
+  border: $tiny-color 1px solid;
   border-radius: 16px;
   padding: 24px;
 }

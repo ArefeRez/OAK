@@ -1,14 +1,12 @@
 @use "/src/assets/styles/variables.scss" as *;
 .header {
     width: 100%;
-    margin: 20px 60px;
-    display: flex;
-    justify-content: space-between;
+    
     align-items: center;
-    p {
-        color: #000;
-        font-size: 40px;
-        font-family: "MJ-Nadine";
+    .header1{
+        display: flex;
+    justify-content: space-between;
+    margin: 20px 60px;
     }
     input {
         @extend %base-input;
@@ -25,27 +23,35 @@
         right: 173px;
         top: 46px;
          @extend %base-text;
+         color: $base-color !important;
          font-size: 22px !important;
     }
 .btn-login {
     display: flex;
     gap: 5px;
     align-items: end;
-    @extend %base-border;
+    color: $base-color !important;
+    border: 1px solid $base-color;
     padding: 5px 15px;
     border-radius: 5px;
     font-family: "IRANSans-bold";
     @extend %bold-text;
     cursor: pointer;
+    transition: 0.3s;
     &:hover{
-        border: #000;
-        color: #000;
+        border:1px solid $bold-green-color;
+        color: $bold-color !important;
+        background-color: $tiny-color;
     }
 }
 .header-title {
     flex: 1;
     max-width: 900px;
-
+    p{
+        color: $base-color;
+         font-size: 40px;
+        font-family: "MJ-Nadine";
+    }
 //     @media (max-width: 768px) {
 //   .header-title input {
 //     max-width: 200px;
@@ -65,5 +71,35 @@
     align-items: baseline;
 }
 .header-icons {
-    font-size: 21px;
+    font-size: 23px;
+    cursor: pointer;
+    color: $bold-green-color;
+    transition: transform 0.3s ease;
+    .icons{
+        transition: transform 0.3s ease;
+        cursor: pointer;
+        &:hover{
+        transform: scale(1.2);
+    }
+    }
+    
+}
+.navbar{
+    margin: 20px 0;
+    ul{
+        display: flex;
+        justify-content: space-evenly;
+        background-color: $bold-green-color;
+        color: $tiny-color;
+        font-family: 'IRANSans-light';
+        @extend %bold-text;
+        li{
+            padding: 8px 0;
+            cursor: pointer;
+            transition: 0.3s;
+            &:hover{
+                color: $base-color;
+            }
+        }
+    }
 }
